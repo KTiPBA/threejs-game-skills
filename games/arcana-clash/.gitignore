@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-single/
+dist-test/
+test-results/
+artifacts/
+*.log
+.DS_Store
