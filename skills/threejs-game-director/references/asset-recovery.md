@@ -19,7 +19,16 @@ zsh -lc '
 ' asset-job python3 <threejs-3d-generator-skill-dir>/scripts/threejs_3d_asset.py resume artifacts/hero-job.json
 ```
 
-Use the corresponding bash profiles for bash; on Windows ensure the agent process inherits the configured user environment. Preserve the working directory and arguments, and never enable shell tracing around secrets.
+On bash, use an interactive shell (`-i`): many `~/.bashrc` files return early in non-interactive shells, before reaching the exports.
+
+```bash
+bash -lic '
+  source "$HOME/.bashrc" >/dev/null 2>&1 || true
+  exec "$@"
+' asset-job python3 <threejs-3d-generator-skill-dir>/scripts/threejs_3d_asset.py resume artifacts/hero-job.json </dev/null
+```
+
+On Windows ensure the agent process inherits the configured user environment. Preserve the working directory and arguments, and never enable shell tracing around secrets.
 
 ## Classify Before Recovering
 
